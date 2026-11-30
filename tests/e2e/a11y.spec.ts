@@ -63,6 +63,10 @@ for (const path of MVP_ROUTES) {
 
 test('a11y — formulaire de démo en état d’erreur reste accessible', async ({ page }) => {
   await page.goto('/demander-demo');
+  // Laisse l'animation de reveal du formulaire se terminer avant de mesurer le contraste.
+  const formReveal = page.locator('[data-reveal]').filter({ has: page.locator('form') });
+  await formReveal.scrollIntoViewIfNeeded();
+  await expect(formReveal).toHaveCSS('opacity', '1');
   // Déclenche les erreurs de validation
   await page.getByRole('button', { name: /Envoyer ma demande/i }).click();
   // Attend que les messages d'erreur soient rendus
