@@ -295,6 +295,34 @@ export default function AProposPage() {
         </ul>
       </section>
 
+      <section className="container-wide border-primary-700/70 border-t-2 py-14">
+        <h2 className="font-display text-display-sm text-primary-800 max-w-2xl font-bold">
+          Les autres solutions d&apos;{PUBLISHER.name}
+        </h2>
+        <p className="text-ink-muted mt-3 max-w-2xl text-lg">
+          EcoleDigitale est l&apos;une des solutions éditées par {PUBLISHER.name} à {PUBLISHER.city}
+          .
+        </p>
+        <ul className="mt-6 max-w-2xl space-y-2 text-lg">
+          <li>
+            <a
+              href="https://cliniquepro-web.allianceconsultants.net/"
+              className="text-primary-700 hover:text-primary-600 underline underline-offset-4"
+            >
+              CliniquePro, logiciel de gestion pour cliniques et cabinets médicaux
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://immotopia.cloud/"
+              className="text-primary-700 hover:text-primary-600 underline underline-offset-4"
+            >
+              ImmoTopia, logiciel de gestion immobilière
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <FinalCTA
         title="Discutons de votre établissement"
         description="En 30 minutes, nous comprenons votre contexte et vous montrons EcoleDigitale en conditions réelles. Les offres sont établies sur devis."
