@@ -52,6 +52,12 @@ const nextConfig = {
         destination: '/ressources',
         statusCode: 301,
       },
+      // Articles d'actualité sans rapport avec l'offre, retirés (qualité du site aux yeux de Google).
+      ...['actu-cndh-geneve-education-numerique', 'actu-cote-d-ivoire-consommation-innovation-education'].map((slug) => ({
+        source: `/ressources/blog/${slug}`,
+        destination: '/ressources?type=blog',
+        statusCode: 301,
+      })),
       // Définitions du cadre français (Qualiopi, RNCP, alternance), retirées du glossaire.
       ...['qualiopi', 'referentiel-rncp', 'alternance'].map((slug) => ({
         source: `/ressources/glossaire/${slug}`,
