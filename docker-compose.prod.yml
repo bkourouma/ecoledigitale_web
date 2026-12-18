@@ -13,10 +13,9 @@ services:
     volumes:
       - seo_business_outbox:/app/data/seo-business-outbox
     # Port hôte local → conteneur Next.js (PORT=3000 dans le Dockerfile).
-    # Le nginx système (hôte) proxie https://... vers ce port (infra/nginx/ecoledigitale-site.conf).
+    # Le nginx système (hôte) proxie https://ecoledigitale.cloud vers ce port (infra/nginx/ecoledigitale-cloud.conf).
     ports:
       - '127.0.0.1:3021:3000'
-
 
 volumes:
   seo_business_outbox:

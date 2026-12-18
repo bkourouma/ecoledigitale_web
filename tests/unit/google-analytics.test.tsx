@@ -93,7 +93,7 @@ describe('GoogleAnalytics', () => {
 
   it('ne charge rien sans choix, ni après un refus, même en production sur le bon domaine', () => {
     vi.stubEnv('NODE_ENV', 'production');
-    setHost('ecoledigitale.allianceconsultants.net');
+    setHost('ecoledigitale.cloud');
     const { container, unmount } = render(<GoogleAnalytics />);
     expect(container.querySelector('script')).toBeNull();
     unmount();
@@ -104,7 +104,7 @@ describe('GoogleAnalytics', () => {
 
   it('ne charge rien en développement, même après accord', () => {
     vi.stubEnv('NODE_ENV', 'development');
-    setHost('ecoledigitale.allianceconsultants.net');
+    setHost('ecoledigitale.cloud');
     storeConsent('accepted');
     const { container } = render(<GoogleAnalytics />);
     expect(container.querySelector('script')).toBeNull();
@@ -120,7 +120,7 @@ describe('GoogleAnalytics', () => {
 
   it('charge gtag.js avec la configuration sans signaux publicitaires après accord', () => {
     vi.stubEnv('NODE_ENV', 'production');
-    setHost('ecoledigitale.allianceconsultants.net');
+    setHost('ecoledigitale.cloud');
     storeConsent('accepted');
     const { container } = render(<GoogleAnalytics />);
     const scripts = container.querySelectorAll('script');

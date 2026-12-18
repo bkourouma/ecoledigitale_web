@@ -92,9 +92,10 @@ describe('retrait du consentement : cookies Google', () => {
   });
 
   it("liste l'hôte et ses domaines parents", () => {
-    expect(cookieDomains('ecoledigitale.allianceconsultants.net')).toEqual([
-      'ecoledigitale.allianceconsultants.net',
-      'allianceconsultants.net',
+    expect(cookieDomains('ecoledigitale.cloud')).toEqual(['ecoledigitale.cloud']);
+    expect(cookieDomains('www.ecoledigitale.cloud')).toEqual([
+      'www.ecoledigitale.cloud',
+      'ecoledigitale.cloud',
     ]);
     expect(cookieDomains('localhost')).toEqual([]);
   });
@@ -109,11 +110,11 @@ describe('retrait du consentement : cookies Google', () => {
         writes.push(v);
       },
     } as unknown as Document;
-    clearGoogleAnalyticsCookies(doc, 'ecoledigitale.allianceconsultants.net');
+    clearGoogleAnalyticsCookies(doc, 'ecoledigitale.cloud');
     expect(writes.length).toBeGreaterThan(0);
     expect(writes.every((w) => w.includes('1970') && !w.startsWith('autre='))).toBe(true);
     expect(
-      writes.some((w) => w.startsWith('_ga=') && w.includes('domain=.allianceconsultants.net')),
+      writes.some((w) => w.startsWith('_ga=') && w.includes('domain=.ecoledigitale.cloud')),
     ).toBe(true);
     expect(writes.some((w) => w.startsWith('_ga_3SQDG4YB1W='))).toBe(true);
   });
@@ -122,7 +123,7 @@ describe('retrait du consentement : cookies Google', () => {
 describe('chargement de la balise : conditions', () => {
   const ok = {
     nodeEnv: 'production',
-    hostname: 'ecoledigitale.allianceconsultants.net',
+    hostname: 'ecoledigitale.cloud',
     consent: 'accepted' as const,
   };
 
@@ -148,8 +149,11 @@ describe('chargement de la balise : conditions', () => {
       'preview.vercel.app',
       'allianceconsultants.net',
       'www.allianceconsultants.net',
-      'app.ecoledigitale.allianceconsultants.net',
-      'ecoledigitale.allianceconsultants.net.evil.com',
+      // L'ancienne adresse du site (redirigée vers ecoledigitale.cloud) ne charge plus la balise.
+      'ecoledigitale.allianceconsultants.net',
+      'www.ecoledigitale.cloud',
+      'app.ecoledigitale.cloud',
+      'ecoledigitale.cloud.evil.com',
       '',
     ]) {
       expect(shouldLoadAnalytics({ ...ok, hostname })).toBe(false);

@@ -2,7 +2,8 @@ name: CI/CD EcoleDigitale
 
 # Site MARKETING EcoleDigitale. Il partage le serveur « alliance » avec l'application EcoleDigitaleV2 (autre dépôt) :
 # rien ici ne doit pouvoir la toucher. D'où un nom de conteneur, un port, un dossier et un projet compose PROPRES à ce site,
-# et des garde-fous avant tout redémarrage. Procédure de bascule de l'adresse : docs/cutover-domaine-marketing.md
+# et des garde-fous avant tout redémarrage. Passage au domaine ecoledigitale.cloud : docs/bascule-domaine-ecoledigitale-cloud.md
+# (la première installation du site sur le serveur, en octobre 2026, est décrite dans docs/cutover-domaine-marketing.md).
 
 on:
   push:
@@ -18,10 +19,10 @@ env:
   REGISTRY: ghcr.io
   APP_NAME: ecoledigitale-site
   # Adresse publique du site (compilée dans l'image via NEXT_PUBLIC_SITE_URL ; Umami ne compte que ce nom d'hôte).
-  APP_DOMAIN: ecoledigitale.allianceconsultants.net
+  APP_DOMAIN: ecoledigitale.cloud
   DEPLOY_PATH: /home/deployer/apps/ecoledigitale-site
   APP_IMAGE: ghcr.io/bkourouma/ecoledigitale-site
-  # Port local publié (127.0.0.1) : celui du docker-compose.prod.yml et du vhost nginx (infra/nginx/ecoledigitale-site.conf).
+  # Port local publié (127.0.0.1) : celui du docker-compose.prod.yml et du vhost nginx (infra/nginx/ecoledigitale-cloud.conf).
   HOST_PORT: '3021'
 
 jobs:
@@ -100,7 +101,22 @@ jobs:
             echo "::error::Un conteneur « $APP_NAME » existe déjà dans le projet compose « $PROJECT ». Déploiement annulé."
             exit 1
           fi
-          echo "Garde-fous OK (dossier, port ${PORT}, nom de conteneur)."
+
+          # 4. L'adresse publique doit DÉJÀ arriver sur le conteneur en service. Sinon la nouvelle image publierait des
+          #    adresses canoniques, un plan de site et un robots.txt sur un domaine qui affiche autre chose (DNS, certificat
+          #    ou nginx pas encore en place). Le conteneur en service n'est alors pas remplacé : le site en ligne ne change pas.
+          #    Sans conteneur en service (toute première installation), ce contrôle est sauté.
+          DOMAIN="${{ env.APP_DOMAIN }}"
+          if LOCAL_ROBOTS="$(curl -fsS --max-time 10 "http://127.0.0.1:${PORT}/robots.txt" 2>/dev/null)"; then
+            PUBLIC_ROBOTS="$(curl -fsS --max-time 20 "https://${DOMAIN}/robots.txt" 2>/dev/null || true)"
+            if [ -z "$PUBLIC_ROBOTS" ] || [ "$LOCAL_ROBOTS" != "$PUBLIC_ROBOTS" ]; then
+              echo "::error::https://${DOMAIN} n'arrive pas encore sur ce conteneur (DNS, certificat ou nginx). Déploiement annulé, le site en ligne n'est pas modifié. Voir docs/bascule-domaine-ecoledigitale-cloud.md (étape 1)."
+              exit 1
+            fi
+          else
+            echo "Aucun conteneur en service sur le port ${PORT} : contrôle de l'adresse publique sauté."
+          fi
+          echo "Garde-fous OK (dossier, port ${PORT}, nom de conteneur, adresse publique)."
 
       - name: Deploy on self-hosted runner
         shell: bash
@@ -151,7 +167,7 @@ jobs:
           LOCAL="$(curl -fsS "http://127.0.0.1:${PORT}/robots.txt" | sha256sum | cut -d' ' -f1)"
           PUBLIC="$(curl -fsS --max-time 20 "https://${DOMAIN}/robots.txt" | sha256sum | cut -d' ' -f1 || true)"
           if [ "$LOCAL" != "$PUBLIC" ]; then
-            echo "::error::https://${DOMAIN} ne sert pas ce conteneur : nginx pointe encore ailleurs. Voir docs/cutover-domaine-marketing.md (étape nginx)."
+            echo "::error::https://${DOMAIN} ne sert pas ce conteneur : nginx pointe encore ailleurs. Voir docs/bascule-domaine-ecoledigitale-cloud.md (étape 1)."
             exit 1
           fi
           echo "OK : https://${DOMAIN} sert bien le site marketing (conteneur ${{ env.APP_NAME }}, port ${PORT})."
