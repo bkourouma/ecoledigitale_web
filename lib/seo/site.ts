@@ -4,6 +4,6 @@ export function getSiteHost(): string {
   try {
     return new URL(raw).host;
   } catch {
-    return 'ecoledigitale.allianceconsultants.net';
+    return 'ecoledigitale.cloud';
   }
 }

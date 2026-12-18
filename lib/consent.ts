@@ -79,7 +79,7 @@ export function clearGoogleAnalyticsCookies(
 }
 
 /** Domaines où la balise est autorisée (le site public uniquement, jamais l’application ni un autre sous-domaine). */
-export const ANALYTICS_HOSTS = ['ecoledigitale.allianceconsultants.net'];
+export const ANALYTICS_HOSTS = ['ecoledigitale.cloud'];
 
 export function shouldLoadAnalytics(opts: {
   nodeEnv: string | undefined;

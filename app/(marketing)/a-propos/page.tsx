@@ -305,7 +305,7 @@ export default function AProposPage() {
         <ul className="mt-6 max-w-2xl space-y-2 text-lg">
           <li>
             <a
-              href="https://cliniquepro-web.allianceconsultants.net/"
+              href="https://cliniquepro.cloud/"
               className="text-primary-700 hover:text-primary-600 underline underline-offset-4"
             >
               CliniquePro, logiciel de gestion pour cliniques et cabinets médicaux
