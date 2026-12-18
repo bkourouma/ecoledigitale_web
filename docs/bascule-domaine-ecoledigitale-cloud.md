@@ -18,7 +18,16 @@ Un garde-fou a été ajouté au déploiement (`.github/workflows/deploy.yml`, co
 | `https://ecoledigitale.allianceconsultants.net`           | Sert le site (200), certificat Let's Encrypt valable jusqu'au 29 janvier 2027       |
 | Courrier du domaine (`MX`)                                | Pointe chez Hostinger ; ce chantier n'y touche pas                                  |
 
-Le DNS est donc déjà en place. Il reste le certificat, nginx, puis la fusion.
+Ce tableau date de 17 h 40 UTC : le DNS était en place, il restait le certificat, nginx, puis la fusion.
+
+**Mise à jour du 18 décembre 2026, 18 h 11 UTC : l'étape 1 est faite.** Constat par requêtes publiques (le serveur n'a pas été consulté) :
+
+- certificat Let's Encrypt pour `ecoledigitale.cloud` et `www.ecoledigitale.cloud`, valable jusqu'au 18 mars 2027 ;
+- `https://ecoledigitale.cloud/` répond 200 et sert la version en ligne (même `x-commit-sha` et même `robots.txt` que l'ancienne adresse) ;
+- `www` et `http` renvoient en 301 vers `https://ecoledigitale.cloud/…` en gardant le chemin ;
+- l'adresse canonique des pages est encore l'ancienne, comme attendu à ce stade.
+
+Les contrôles de l'étape 1 passent : reprendre à l'étape 2. La configuration nginx réellement installée n'a pas été lue ; elle peut différer des fichiers proposés dans `infra/nginx/` (l'en-tête HSTS observé est `max-age=31536000`, le fichier proposé met `max-age=63072000`).
 
 ## Ce que change la pull request
 
