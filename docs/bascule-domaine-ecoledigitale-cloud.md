@@ -27,7 +27,7 @@ Ce tableau date de 17 h 40 UTC : le DNS était en place, il restait le certifica
 - `www` et `http` renvoient en 301 vers `https://ecoledigitale.cloud/…` en gardant le chemin ;
 - l'adresse canonique des pages est encore l'ancienne, comme attendu à ce stade.
 
-Les contrôles de l'étape 1 passent : reprendre à l'étape 2. La configuration nginx réellement installée n'a pas été lue ; elle peut différer des fichiers proposés dans `infra/nginx/` (l'en-tête HSTS observé est `max-age=31536000`, le fichier proposé met `max-age=63072000`).
+Les contrôles de l'étape 1 passent : reprendre à l'étape 2. L'installation a été faite à la demande de l'utilisateur, en dehors de cette pull request. Le fichier du serveur fait foi ; `infra/nginx/ecoledigitale-cloud.conf` reste la proposition d'origine, alignée sur la durée HSTS relevée en ligne (`max-age=31536000`), sans comparaison ligne à ligne.
 
 ## Ce que change la pull request
 
@@ -42,7 +42,9 @@ Les contrôles de l'étape 1 passent : reprendre à l'étape 2. La configuration
 
 Chaque étape a son contrôle. Ne pas passer à la suivante si le contrôle échoue.
 
-### Étape 1 — Certificat et nginx du nouveau domaine (aucun effet sur l'adresse actuelle)
+### Étape 1 — Certificat et nginx du nouveau domaine (aucun effet sur l'adresse actuelle) — faite le 18 décembre 2026
+
+**Faite.** Le vhost `/etc/nginx/sites-available/ecoledigitale.cloud` est en place et activé, il sert le même conteneur que l'ancienne adresse (`127.0.0.1:3021`), et le certificat est renouvelé par certbot (informations données par la session qui l'a posé, à la demande de l'utilisateur ; non relues ici). Les commandes ci-dessous restent pour mémoire : **ne pas les rejouer**, elles écraseraient le fichier en place. Seul le contrôle en fin d'étape reste utile.
 
 Sur le serveur « alliance » :
 
@@ -118,6 +120,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://ecoledigitale.al
 - **Tableau de bord (mission-control)**, constats du 18 décembre 2026 dans son code :
   - le domaine du site et sa propriété Search Console y sont enregistrés à part (page `/seo/<site>/parametres`) ; ils ne suivent pas Umami ;
   - **avant** de changer le domaine du site, le tableau de bord doit connaître `ecoledigitale.cloud` dans ses profils de blog (`src/lib/seo/superviseur/blog/site-profiles.ts`), sinon le superviseur ne peut plus préparer d'article pour ce site ;
+  - journaux des robots : sur le serveur, la table d'hôtes de `/etc/nginx/conf.d/mission-control-seo-robots.conf` ne reconnaît que les anciennes adresses ; y ajouter `ecoledigitale.cloud`, sinon les passages de Googlebot sur le nouveau domaine ne sont pas journalisés (signalé le 18 décembre 2026 par la session qui a posé nginx, non relu ici) ;
   - changer la propriété Search Console **efface** l'historique Search Console importé pour ce site, puis le réimporte depuis la nouvelle propriété, qui démarre vide : à faire en connaissance de cause.
 
 ### Étape 5 — Liens venant des autres sites
@@ -126,7 +129,7 @@ Fusionner les pull requests « nouveaux domaines » du site Alliance et d'ImmoTo
 
 ## Ordre avec CliniquePro
 
-La page `/a-propos` renvoie vers `https://cliniquepro.cloud/`. Faire l'étape 1 de CliniquePro (certificat et nginx de `cliniquepro.cloud`) avant de fusionner ici, pour que ce lien réponde dès la mise en ligne.
+La page `/a-propos` renvoie vers `https://cliniquepro.cloud/`. L'étape 1 de CliniquePro (certificat et nginx de `cliniquepro.cloud`) devait précéder la fusion ici, pour que ce lien réponde dès la mise en ligne : c'est fait, `https://cliniquepro.cloud/` répond 200 depuis le 18 décembre 2026.
 
 ## Retour arrière
 
