@@ -7,7 +7,7 @@ import { buildBreadcrumbList } from '@/lib/seo/jsonld';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Board } from '@/components/ui/Board';
 import { Reveal } from '@/components/ui/Reveal';
-import { PUBLISHER } from '@/lib/site/contact';
+import { PUBLISHER, PUBLISHER_IDENTITY } from '@/lib/site/contact';
 
 export const metadata: Metadata = buildMetadata({
   title: 'À propos du logiciel de gestion scolaire',
@@ -121,9 +121,8 @@ export default function AProposPage() {
           <p className="text-ink-muted mt-6 max-w-2xl text-lg leading-relaxed">
             EcoleDigitale est un logiciel de gestion scolaire : notes et bulletins, absences, frais
             de scolarité et communication avec les parents dans une seule plateforme. Il est édité
-            par {PUBLISHER.name} à {PUBLISHER.city}, {PUBLISHER.country}, et équipe les écoles,
-            collèges, lycées, établissements supérieurs et centres de formation d&apos;Afrique
-            francophone.
+            par {PUBLISHER_IDENTITY}. Il équipe les écoles, collèges, lycées, établissements
+            supérieurs et centres de formation d&apos;Afrique francophone.
           </p>
           <p className="text-ink-muted mt-4 max-w-2xl text-lg leading-relaxed">
             Ne pas confondre avec une école du numérique : EcoleDigitale est un outil de gestion
