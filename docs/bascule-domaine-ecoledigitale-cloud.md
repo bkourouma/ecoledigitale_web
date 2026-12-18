@@ -1,8 +1,20 @@
 # Passage du site au domaine `ecoledigitale.cloud`
 
-> Ce document accompagne la branche `seo/domaine-ecoledigitale-cloud` (SEO R5 du rapport du 2026-12-18). **Rien n'est en ligne tant que la pull request n'est pas fusionnée**, et rien n'a été modifié sur le serveur : les fichiers nginx de `infra/nginx/` sont des propositions.
+> **Bascule faite le 18 décembre 2026.** Ce document reste comme trace et pour le retour arrière (SEO R5 du rapport du 2026-12-18, branche `seo/domaine-ecoledigitale-cloud`). **Ne rejouer aucune commande serveur des étapes 1 et 3** : elles remplaceraient les fichiers en place.
 
-## ⚠ À ne pas fusionner avant l'étape 1
+## ✅ Bascule faite le 18 décembre 2026
+
+Constat par requêtes publiques, le 18 décembre 2026 à 21 h 28 UTC :
+
+- la pull request #98 est fusionnée (commit `d1f685b`) et déployée : `https://ecoledigitale.cloud/` sert cette version ; adresse canonique, plan de site, `robots.txt` et données structurées sont sur `https://ecoledigitale.cloud` ;
+- l'ancienne adresse renvoie en 301 vers la même page du nouveau domaine, chemin et paramètres conservés, en un seul saut (HTTP comme HTTPS) ;
+- les liens du site Alliance et d'ImmoTopia pointent sur le nouveau domaine (pull requests fusionnées le même jour).
+
+Sur le serveur (fait à la demande de l'utilisateur, en dehors de ce dépôt ; non relu ici) : la redirection est dans `/etc/nginx/sites-available/ecoledigitale`, et le fichier d'origine est sauvegardé sous `/etc/nginx/sites-available/ecoledigitale.bak-2026-12-18`. **Cette sauvegarde est le retour arrière : ne pas l'écraser.**
+
+Reste à faire : l'étape 4 (Umami, Search Console et son changement d'adresse, Bing, Google Analytics, réglages du tableau de bord), les fiches tierces et les profils.
+
+## Avant la bascule : ne pas fusionner avant l'étape 1 (pour mémoire)
 
 La fusion dans `main` déploie le site. La nouvelle version publie ses adresses canoniques, son plan de site et son `robots.txt` sur `https://ecoledigitale.cloud`. Si ce domaine n'affiche pas encore le site, Google recevrait des adresses de référence qui ne répondent pas.
 
@@ -77,7 +89,7 @@ curl -s https://ecoledigitale.cloud/ | grep -o '<link rel="canonical"[^>]*>'
 
 À ce stade les deux adresses affichent le même site, et l'adresse canonique des pages est encore l'ancienne : c'est normal et sans risque pour Google (le nouveau domaine se présente comme une copie de l'ancien).
 
-### Étape 2 — Fusionner la pull request
+### Étape 2 — Fusionner la pull request — faite le 18 décembre 2026 (commit `d1f685b`)
 
 Le déploiement part seul. Les étapes « Garde-fous avant déploiement » et « Vérifier que le bon site répond » doivent être vertes.
 
@@ -90,13 +102,15 @@ curl -s https://ecoledigitale.cloud/sitemap.xml | grep -c 'https://ecoledigitale
 curl -s https://ecoledigitale.cloud/sitemap.xml | grep -c 'allianceconsultants.net'                # 0
 ```
 
-### Étape 3 — Rediriger l'ancienne adresse (juste après l'étape 2)
+### Étape 3 — Rediriger l'ancienne adresse (juste après l'étape 2) — faite le 18 décembre 2026
+
+**Faite. Ne pas rejouer les commandes ci-dessous** : le fichier en place est déjà la redirection, le recopier comme sauvegarde ferait perdre le vhost d'origine. La sauvegarde à garder est `/etc/nginx/sites-available/ecoledigitale.bak-2026-12-18`. Par précaution, la commande de sauvegarde n'écrase plus un fichier existant (`cp -n`).
 
 Entre l'étape 2 et celle-ci, l'ancienne adresse affiche encore le site (avec la nouvelle adresse canonique) mais Google Analytics et Umami n'y comptent plus les visites. À faire dans la foulée.
 
 ```bash
 scp infra/nginx/ecoledigitale-ancienne-adresse.conf alliance:/tmp/
-ssh alliance "sudo cp /etc/nginx/sites-available/ecoledigitale /etc/nginx/sites-available/ecoledigitale.bak-\$(date +%F) \
+ssh alliance "sudo cp -n /etc/nginx/sites-available/ecoledigitale /etc/nginx/sites-available/ecoledigitale.bak-\$(date +%F) \
   && sudo cp /tmp/ecoledigitale-ancienne-adresse.conf /etc/nginx/sites-available/ecoledigitale \
   && sudo nginx -t && sudo systemctl reload nginx"
 ```
@@ -111,7 +125,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://ecoledigitale.a
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://ecoledigitale.allianceconsultants.net/tarifs     # 301 https://ecoledigitale.cloud/tarifs
 ```
 
-### Étape 4 — Mesure d'audience et outils des moteurs
+### Étape 4 — Mesure d'audience et outils des moteurs — à faire
 
 - **Umami** : donner au site « EcoleDigitale » le domaine `ecoledigitale.cloud` (même commande qu'à l'étape 7 de `docs/cutover-domaine-marketing.md`, avec le nouveau domaine). Les visites sont comptées dès l'étape 2 (le filtre est dans le site) ; ce réglage garde Umami et le tableau de bord cohérents.
 - **Search Console** : créer la propriété du nouveau domaine, y ajouter le compte de service du tableau de bord, envoyer `https://ecoledigitale.cloud/sitemap.xml`, puis déclarer le changement d'adresse depuis l'ancienne propriété (outil « Changement d'adresse » : il faut être propriétaire des deux propriétés avec le même compte Google, et l'ancienne page d'accueil doit déjà rediriger en 301). Garder l'ancienne propriété.
@@ -125,7 +139,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://ecoledigitale.al
 
 ### Étape 5 — Liens venant des autres sites
 
-Fusionner les pull requests « nouveaux domaines » du site Alliance et d'ImmoTopia, puis mettre à jour les fiches tierces et les profils.
+Les pull requests « nouveaux domaines » du site Alliance et d'ImmoTopia sont fusionnées et en ligne depuis le 18 décembre 2026. Reste à mettre à jour les fiches tierces et les profils.
 
 ## Ordre avec CliniquePro
 
@@ -135,7 +149,7 @@ La page `/a-propos` renvoie vers `https://cliniquepro.cloud/`. L'étape 1 de Cli
 
 - **Après l'étape 1 seule** : rien à défaire, l'ancienne adresse n'a pas changé. Pour retirer le nouveau domaine : `sudo rm /etc/nginx/sites-enabled/ecoledigitale.cloud && sudo nginx -t && sudo systemctl reload nginx`.
 - **Après l'étape 2** : annuler la fusion (`git revert` du commit de fusion, par pull request) ; le déploiement remet l'ancienne adresse dans l'image.
-- **Après l'étape 3** : remettre la sauvegarde `ecoledigitale.bak-<date>` (ou `infra/nginx/ecoledigitale-site.conf`), puis `sudo nginx -t && sudo systemctl reload nginx`.
+- **Après l'étape 3** (état actuel) : remettre la sauvegarde `/etc/nginx/sites-available/ecoledigitale.bak-2026-12-18` à la place de `/etc/nginx/sites-available/ecoledigitale` (ou repartir de `infra/nginx/ecoledigitale-site.conf`), puis `sudo nginx -t && sudo systemctl reload nginx`. Pour revenir aussi à l'ancienne adresse canonique, annuler ensuite la fusion comme après l'étape 2.
 
 Une fois le changement d'adresse déclaré dans Search Console, un retour arrière coûte du temps d'indexation : ne le déclarer qu'après quelques jours sans incident.
 
