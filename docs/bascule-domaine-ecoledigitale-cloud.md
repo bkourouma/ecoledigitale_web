@@ -1,6 +1,6 @@
 # Passage du site au domaine `ecoledigitale.cloud`
 
-> Ce document accompagne la branche `seo/domaine-ecoledigitale-cloud` (SEO R5 du rapport du 2026-12-18). **Rien n'est en ligne tant que la pull request n'est pas fusionnée**, et rien n'a été modifié sur le serveur : les fichiers nginx de `infra/nginx/` sont des propositions.
+> Ce document accompagne la branche `seo/domaine-ecoledigitale-cloud` (SEO R5 du rapport du 2026-12-18). **Rien n'est en ligne tant que la pull request n'est pas fusionnée.** Sur le serveur, seule l'étape 1 (certificat et nginx du nouveau domaine) a été faite le 18 décembre 2026, hors de ce dépôt ; les fichiers nginx de `infra/nginx/` restent des propositions (voir « État constaté »).
 
 ## ⚠ À ne pas fusionner avant l'étape 1
 
@@ -33,7 +33,7 @@ Les contrôles de l'étape 1 passent : reprendre à l'étape 2. L'installation a
 
 - **Adresse du site** : `APP_DOMAIN` passe à `ecoledigitale.cloud` dans `.github/workflows/deploy.yml`. Cette seule valeur est compilée dans l'image (`NEXT_PUBLIC_SITE_URL`) et alimente l'adresse canonique de chaque page, le plan de site, `robots.txt`, Open Graph, les données structurées (`@id`, `url`) et le nom d'hôte compté par Umami.
 - **Google Analytics** : la balise n'est autorisée que sur `ecoledigitale.cloud` (`lib/consent.ts`). Le visiteur revoit le bandeau de consentement une fois : son choix était enregistré pour l'ancienne adresse.
-- **Lien vers CliniquePro** sur `/a-propos` : `https://cliniquepro.cloud/` (CliniquePro change de domaine en même temps ; tant que son domaine n'est pas servi, ce lien ne répond pas : voir « Ordre avec CliniquePro »).
+- **Lien vers CliniquePro** sur `/a-propos` : `https://cliniquepro.cloud/` (CliniquePro change de domaine en même temps ; ce domaine répond depuis le 18 décembre 2026 : voir « Ordre avec CliniquePro »).
 - **Garde-fou de déploiement** décrit plus haut, et contrôles d'après déploiement faits sur la nouvelle adresse.
 - **nginx proposé** : `infra/nginx/ecoledigitale-cloud.etape1-http.conf`, `infra/nginx/ecoledigitale-cloud.conf`, `infra/nginx/ecoledigitale-ancienne-adresse.conf`.
 - Inchangé : l'identifiant de l'éditeur (`https://allianceconsultants.net#organization`), l'adresse e-mail de contact, l'application (`ecoledigitaleapp.allianceconsultants.net`), les rapports datés de `docs/seo/rapports/`.
