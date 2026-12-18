@@ -159,6 +159,42 @@ describe('JSON-LD', () => {
     expect(JSON.stringify(org)).not.toMatch(/gmail|"FR"/i);
   });
 
+  it("Organization : l'éditeur est la même entité que sur allianceconsultants.net", () => {
+    const org = buildOrganization();
+    expect(org.parentOrganization).toMatchObject({
+      '@type': 'Organization',
+      '@id': 'https://allianceconsultants.net#organization',
+      name: 'Alliance Consultants',
+      legalName: 'Alliance Computer Consultants',
+      alternateName: 'Alliance Computer Consultants',
+      foundingDate: '2003',
+      url: 'https://allianceconsultants.net',
+      sameAs: [
+        'https://www.linkedin.com/company/alliance-consultants-rci/',
+        'https://www.facebook.com/ACC225',
+        'https://www.youtube.com/@Envol_IA',
+        'https://x.com/acc_225',
+      ],
+    });
+    // Aucune rue publiée, et aucun profil social propre à EcoleDigitale.
+    expect(org.parentOrganization.address).not.toHaveProperty('streetAddress');
+    expect(org).not.toHaveProperty('sameAs');
+  });
+
+  it('SoftwareApplication du produit entier : BusinessApplication, éditeur relié par @id, sans prix', () => {
+    const app = buildSoftwareApplication({
+      name: 'EcoleDigitale',
+      description: 'Description',
+      path: '/',
+      applicationCategory: 'BusinessApplication',
+    });
+    expect(app.applicationCategory).toBe('BusinessApplication');
+    expect(app.operatingSystem).toBe('Web');
+    expect(app.inLanguage).toBe('fr');
+    expect(app.publisher['@id']).toBe(buildOrganization()['@id']);
+    expect(JSON.stringify(app)).not.toMatch(/offers|aggregateRating|review|price/i);
+  });
+
   it('SoftwareApplication sans offers, notes ni avis', () => {
     const app = buildSoftwareApplication({
       name: 'EcoleDigitale Primary',
@@ -169,6 +205,8 @@ describe('JSON-LD', () => {
     expect(app).not.toHaveProperty('offers');
     expect(app).not.toHaveProperty('aggregateRating');
     expect(app).not.toHaveProperty('review');
+    // Les packs gardent leur catégorie d'origine.
+    expect(app.applicationCategory).toBe('EducationalApplication');
   });
 
   it('WebPage désigne le SoftwareApplication comme sujet principal', () => {

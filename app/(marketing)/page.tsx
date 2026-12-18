@@ -10,7 +10,7 @@ import { FAQ } from '@/components/marketing/FAQ';
 import { FinalCTA } from '@/components/marketing/FinalCTA';
 import { Reveal } from '@/components/ui/Reveal';
 import { buildMetadata, DEFAULT_OG_IMAGE } from '@/lib/seo/metadata';
-import { buildFaqPage } from '@/lib/seo/jsonld';
+import { buildFaqPage, buildSoftwareApplication } from '@/lib/seo/jsonld';
 import { HOME_FAQ } from '@/lib/marketing/faq';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -95,10 +95,21 @@ const RESOURCE_LINKS: { href: string; label: string }[] = [
   { href: '/a-propos', label: "À propos d'EcoleDigitale et d'Alliance Consultants" },
 ];
 
+/** Texte du paragraphe d'introduction de la page, repris mot pour mot dans les données structurées. */
+const HOME_INTRO =
+  "De la maternelle au supérieur, et à distance : un socle commun et un pack par cycle, avec un espace pour la direction, les enseignants, les parents et les élèves. Conçu pour les écoles d'Afrique francophone, avec la Côte d'Ivoire pour référence.";
+
 export default function HomePage() {
+  // Le logiciel lui-même : sans prix, sans note ni avis (offres sur devis, aucun avis publié).
+  const software = buildSoftwareApplication({
+    name: 'EcoleDigitale',
+    description: HOME_INTRO,
+    path: '/',
+    applicationCategory: 'BusinessApplication',
+  });
   return (
     <>
-      <JsonLd data={buildFaqPage(HOME_FAQ)} />
+      <JsonLd data={[software, buildFaqPage(HOME_FAQ)]} />
 
       <section className="container-wide grid gap-14 pt-12 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[1.5fr_0.5fr] lg:items-start lg:gap-10">
         <div>
@@ -126,11 +137,7 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="text-ink-muted mt-8 max-w-xl text-lg leading-relaxed">
-            De la maternelle au supérieur, et à distance : un socle commun et un pack par cycle,
-            avec un espace pour la direction, les enseignants, les parents et les élèves. Conçu pour
-            les écoles d&apos;Afrique francophone, avec la Côte d&apos;Ivoire pour référence.
-          </p>
+          <p className="text-ink-muted mt-8 max-w-xl text-lg leading-relaxed">{HOME_INTRO}</p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-5">
             <TrackedDemoCTA placement="hero" size="lg">

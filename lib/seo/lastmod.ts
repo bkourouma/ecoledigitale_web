@@ -15,7 +15,7 @@ import matter from 'gray-matter';
 export const STATIC_PAGE_LASTMOD = {
   home: '2026-10-16',
   modules: '2026-10-16',
-  aPropos: '2026-10-16',
+  aPropos: '2026-12-18',
   demanderDemo: '2026-10-16',
 } as const;
 

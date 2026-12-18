@@ -69,6 +69,7 @@
 ## 3. Page étude de cas `/ressources/etudes-de-cas/{slug}`
 
 Identique à page guide, sauf :
+
 - `BreadcrumbList[3].name = "Études de cas"`
 - `Article` reste le type principal (Schema.org n'a pas de type dédié pour "case study" → `Article` est le standard accepté)
 - Si `isFictional: true` : ajouter `"disambiguatingDescription": "Exemple illustratif basé sur des données fictives."` dans l'`Article`
@@ -78,6 +79,7 @@ Identique à page guide, sauf :
 ## 4. Page glossaire `/ressources/glossaire/{slug}`
 
 Identique à page guide, sauf :
+
 - `BreadcrumbList[3].name = "Glossaire"`
 - `Article` reste OK pour une définition courte
 - Optionnel future : envisager `DefinedTerm` (Schema.org) si pertinent — hors MVP
@@ -136,7 +138,7 @@ export interface PersonInput {
   name: string;
   jobTitle?: string;
   description?: string;
-  path: string;          // ex. /auteurs/marie-dupont
+  path: string; // ex. /auteurs/marie-dupont
   image?: string;
   sameAs?: readonly string[];
 }
@@ -186,3 +188,49 @@ test('chaque page auteur contient Person + BreadcrumbList', async ({ page }) => 
   }
 });
 ```
+
+---
+
+## Mise à jour du 18 décembre 2026 : identité de l'éditeur et logiciel de l'accueil
+
+**Organization (root layout)** : `parentOrganization` désigne l'éditeur comme la même entité que sur allianceconsultants.net. Valeurs lues dans `PUBLISHER` (`lib/site/contact.ts`) :
+
+```jsonld
+"parentOrganization": {
+  "@type": "Organization",
+  "@id": "https://allianceconsultants.net#organization",
+  "name": "Alliance Consultants",
+  "legalName": "Alliance Computer Consultants",
+  "alternateName": "Alliance Computer Consultants",
+  "foundingDate": "2003",
+  "url": "https://allianceconsultants.net",
+  "sameAs": [
+    "https://www.linkedin.com/company/alliance-consultants-rci/",
+    "https://www.facebook.com/ACC225",
+    "https://www.youtube.com/@Envol_IA",
+    "https://x.com/acc_225"
+  ],
+  "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" }
+}
+```
+
+EcoleDigitale lui-même n'a aucun profil social officiel : l'`Organization` du site n'émet pas de `sameAs`. Aucune rue n'est publiée.
+
+**Page d'accueil `/`** : en plus de la `FAQPage`, un `SoftwareApplication` pour le produit entier (builder `buildSoftwareApplication`, paramètre facultatif `applicationCategory`).
+
+```jsonld
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": ".../#software",
+  "name": "EcoleDigitale",
+  "description": "{paragraphe d'introduction visible de la page, mot pour mot}",
+  "url": ".../",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "fr",
+  "publisher": { "@id": ".../#organization" }
+}
+```
+
+Aucun `offers`, `aggregateRating` ni `review` (offres sur devis, aucun avis publié). Les pages `/modules/<slug>` gardent `EducationalApplication`.

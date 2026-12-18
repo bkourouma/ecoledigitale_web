@@ -67,10 +67,17 @@ export function buildOrganization(input: OrganizationInput = {}) {
       addressCountry: PUBLISHER.countryCode,
     },
     areaServed: { '@type': 'Country', name: PUBLISHER.country },
+    // Même entité que sur allianceconsultants.net : même `@id`, raison sociale, année de création
+    // et profils officiels. EcoleDigitale lui-même n'a aucun profil social (pas de `sameAs` ci-dessus).
     parentOrganization: {
       '@type': 'Organization',
+      '@id': PUBLISHER.entityId,
       name: PUBLISHER.name,
+      legalName: PUBLISHER.legalName,
+      alternateName: PUBLISHER.legalName,
+      foundingDate: PUBLISHER.foundingYear,
       url: PUBLISHER.url,
+      sameAs: [...PUBLISHER.sameAs],
       address: {
         '@type': 'PostalAddress',
         addressLocality: PUBLISHER.city,
@@ -140,6 +147,8 @@ export interface SoftwareApplicationInput {
   path: string;
   /** Image OG ou illustration du pack (URL absolue ou path relatif). */
   image?: string;
+  /** Catégorie Schema.org. Par défaut `EducationalApplication` (packs) ; le produit entier est une `BusinessApplication`. */
+  applicationCategory?: 'EducationalApplication' | 'BusinessApplication';
 }
 
 /**
@@ -156,7 +165,7 @@ export function buildSoftwareApplication(input: SoftwareApplicationInput) {
     name: input.name,
     description: input.description,
     url: absoluteUrl(input.path),
-    applicationCategory: 'EducationalApplication',
+    applicationCategory: input.applicationCategory ?? 'EducationalApplication',
     operatingSystem: 'Web',
     inLanguage: 'fr',
     publisher: { '@id': `${url}/${ORGANIZATION_ID}` },
