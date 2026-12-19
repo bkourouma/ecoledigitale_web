@@ -1,7 +1,7 @@
 /**
  * Pages de liste par type (`?type=guides`, `?type=glossaire`) : de vraies pages distinctes, avec
  * leur propre titre, description et canonique (elles ne pointent plus vers `/ressources`).
- * Le blog a sa page dédiée `/blog` : `?type=blog` y est redirigé (voir `next.config.mjs`).
+ * Le blog a sa page dédiée `/blog` : `?type=blog` y est redirigé (voir `app/(marketing)/ressources/page.tsx`).
  */
 export const TYPE_LIST_SEO = {
   guides: {
