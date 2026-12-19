@@ -96,6 +96,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    // Listes par type (guides, glossaire) : pages distinctes, canonique sur elles-mêmes.
+    ...(['guides', 'glossaire'] as const)
+      .filter((type) => indexableResources.some((b) => b.frontmatter.type === type))
+      .map((type) => ({
+        url: `${base}/ressources?type=${type}`,
+        lastModified: toDate(
+          indexableResources
+            .filter((b) => b.frontmatter.type === type)
+            .map(resourceDate)
+            .sort()
+            .at(-1) ?? hubLastmod,
+        ),
+        changeFrequency: 'weekly' as const,
+        priority: 0.6,
+      })),
     {
       url: `${base}/blog`,
       lastModified: toDate(hubLastmod),

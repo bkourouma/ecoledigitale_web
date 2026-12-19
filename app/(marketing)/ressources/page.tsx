@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { ResourceTypeSchema } from '@/lib/content/resource.schema';
 import { getAllResources, filterResources } from '@/lib/content/resources';
 import Link from 'next/link';
+import { permanentRedirect } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { TYPE_LIST_SEO } from '@/lib/seo/resource-lists';
 import { buildBreadcrumbList } from '@/lib/seo/jsonld';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ResourceCard } from '@/components/ressources/ResourceCard';
@@ -13,7 +15,16 @@ interface PageProps {
   searchParams: Promise<{ persona?: string; type?: string }>;
 }
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const parsedType = ResourceTypeSchema.safeParse(params.type);
+  if (parsedType.success && parsedType.data in TYPE_LIST_SEO) {
+    const type = parsedType.data as keyof typeof TYPE_LIST_SEO;
+    return buildMetadata({
+      ...TYPE_LIST_SEO[type],
+      path: `/ressources?type=${type}`,
+    });
+  }
   return buildMetadata({
     title: 'Ressources : guides et glossaire scolaire',
     description:
@@ -24,6 +35,8 @@ export function generateMetadata(): Metadata {
 
 export default async function ResourcesHubPage({ searchParams }: PageProps) {
   const params = await searchParams;
+  // Le blog a sa page dédiée : la liste filtrée `?type=blog` y est redirigée (sans paramètre).
+  if (params.type === 'blog') permanentRedirect('/blog');
   const parsedType = ResourceTypeSchema.safeParse(params.type);
   const type = parsedType.success ? parsedType.data : undefined;
   const persona = params.persona || undefined;

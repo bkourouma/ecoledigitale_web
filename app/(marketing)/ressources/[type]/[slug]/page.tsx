@@ -61,6 +61,8 @@ export default async function ResourcePage({ params }: PageProps) {
   const author = getAuthor(frontmatter.author);
   const typeLabel = RESOURCE_TYPE_LABELS[frontmatter.type];
   const path = `/ressources/${frontmatter.type}/${frontmatter.slug}`;
+  // Le blog a sa page dédiée ; les autres types ont leur liste filtrée.
+  const listPath = frontmatter.type === 'blog' ? '/blog' : `/ressources?type=${frontmatter.type}`;
   const isGlossary = frontmatter.type === 'glossaire';
   // Extraction typée pour l'affichage spécifique aux études de cas.
   const caseStudyFm = frontmatter.type === 'etudes-de-cas' ? frontmatter : null;
@@ -72,7 +74,7 @@ export default async function ResourcePage({ params }: PageProps) {
     buildBreadcrumbList([
       { name: 'Accueil', url: '/' },
       { name: 'Ressources', url: '/ressources' },
-      { name: typeLabel.plural, url: `/ressources?type=${frontmatter.type}` },
+      { name: typeLabel.plural, url: listPath },
       { name: heading, url: path },
     ]),
     buildArticle({
@@ -111,7 +113,7 @@ export default async function ResourcePage({ params }: PageProps) {
             <li aria-hidden="true">/</li>
             <li>
               <Link
-                href={`/ressources?type=${frontmatter.type}`}
+                href={listPath}
                 className="underline-offset-4 hover:underline"
               >
                 {typeLabel.plural}
