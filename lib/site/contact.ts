@@ -35,7 +35,17 @@ export const PUBLISHER = {
   country: "Côte d'Ivoire",
   /** Code pays ISO 3166-1 alpha-2 (JSON-LD). */
   countryCode: 'CI',
+  /** Adresse postale publique (boîte postale, sans code postal). */
+  postalAddress: {
+    streetAddress: '23 BP 880 Abidjan 23',
+    postOfficeBoxNumber: '23 BP 880',
+    addressLocality: 'Abidjan',
+    addressCountry: 'CI',
+  },
 } as const;
+
+/** Adresse postale affichée dans le pied de page et la page « À propos ». */
+export const PUBLIC_ADDRESS_LINE = "23 BP 880 Abidjan 23, Côte d'Ivoire";
 
 /** Mention d'éditeur affichée dans le pied de page et la page « À propos ». */
 export const PUBLISHER_NOTICE = `Édité par ${PUBLISHER.name}, ${PUBLISHER.city}, ${PUBLISHER.country}`;

@@ -210,11 +210,17 @@ test('chaque page auteur contient Person + BreadcrumbList', async ({ page }) => 
     "https://www.youtube.com/@Envol_IA",
     "https://x.com/acc_225"
   ],
-  "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" }
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "23 BP 880 Abidjan 23",
+    "postOfficeBoxNumber": "23 BP 880",
+    "addressLocality": "Abidjan",
+    "addressCountry": "CI"
+  }
 }
 ```
 
-EcoleDigitale lui-même n'a aucun profil social officiel : l'`Organization` du site n'émet pas de `sameAs`. Aucune rue n'est publiée.
+EcoleDigitale lui-même n'a aucun profil social officiel : l'`Organization` du site n'émet pas de `sameAs`. L'adresse postale (boîte postale, sans code postal) est la même sur l'`Organization` du site et sur `parentOrganization`, et s'affiche dans le pied de page et la page « À propos ».
 
 **Page d'accueil `/`** : en plus de la `FAQPage`, un `SoftwareApplication` pour le produit entier (builder `buildSoftwareApplication`, paramètre facultatif `applicationCategory`).
 

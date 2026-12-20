@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ManageCookiesButton } from '@/components/consent/ManageCookiesButton';
 import { ContactChannels } from '@/components/marketing/ContactChannels';
-import { PUBLISHER_NOTICE } from '@/lib/site/contact';
+import { PUBLIC_ADDRESS_LINE, PUBLISHER_NOTICE } from '@/lib/site/contact';
 
 const NAV_LINKS = [
   { href: '/', label: 'Accueil' },
@@ -129,7 +129,7 @@ export function Footer() {
       <div className="border-t-2 border-dashed border-white/25">
         <div className="container-wide text-ink-soft flex flex-wrap items-center justify-between gap-4 py-5 text-sm">
           <p>
-            © {year} EcoleDigitale. {PUBLISHER_NOTICE}. Tous droits réservés.
+            © {year} EcoleDigitale. {PUBLISHER_NOTICE}. {PUBLIC_ADDRESS_LINE}. Tous droits réservés.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/confidentialite" className={LINK_CLASS}>
