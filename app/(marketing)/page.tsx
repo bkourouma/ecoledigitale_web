@@ -88,8 +88,20 @@ const RESOURCE_LINKS: { href: string; label: string }[] = [
     label: "Guide : choisir un logiciel d'école en Côte d'Ivoire",
   },
   {
+    href: '/ressources?type=guides',
+    label: 'Guides pratiques de gestion scolaire',
+  },
+  {
+    href: '/ressources/blog/pourquoi-digitaliser-gestion-scolaire',
+    label: 'Pourquoi et comment digitaliser la gestion de son école',
+  },
+  {
     href: '/ressources?type=glossaire',
     label: 'Glossaire : CEPE, BEPC, BAC, MGA, conseil de classe',
+  },
+  {
+    href: '/ressources/glossaire/bts',
+    label: 'Définition du BTS (brevet de technicien supérieur)',
   },
   { href: '/ressources', label: 'Toutes les ressources' },
   { href: '/a-propos', label: "À propos d'EcoleDigitale et d'Alliance Consultants" },

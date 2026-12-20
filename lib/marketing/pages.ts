@@ -169,6 +169,10 @@ export const COTE_D_IVOIRE_PAGE: ContentPageData = {
       href: '/ressources/guides/choisir-logiciel-gestion-ecole-privee',
       label: "Guide : choisir un logiciel d'école en Côte d'Ivoire",
     },
+    {
+      href: '/ressources/blog/guide-logiciel-de-gestion-scolaire-cote-d-ivoire',
+      label: "Guide : optimiser votre logiciel de gestion scolaire en Côte d'Ivoire",
+    },
     { href: '/ressources', label: 'Guides et glossaire' },
   ],
 };
@@ -264,6 +268,10 @@ export const BULLETINS_PAGE: ContentPageData = {
     {
       href: '/ressources/guides/bulletins-sans-excel',
       label: 'Guide : sortir d’Excel pour les bulletins',
+    },
+    {
+      href: '/ressources/blog/guide-logiciel-de-gestion-college-lycee',
+      label: 'Guide : optimiser votre logiciel de gestion collège lycée',
     },
     { href: '/faq', label: 'Questions fréquentes' },
   ],
@@ -361,6 +369,10 @@ export const FRAIS_PAGE: ContentPageData = {
     {
       href: '/ressources/guides/reduire-impayes-frais-de-scolarite',
       label: 'Guide : suivre les impayés de frais de scolarité',
+    },
+    {
+      href: '/ressources/blog/guide-portail-parents-d-eleves',
+      label: "Guide : optimiser votre portail parents d'élèves",
     },
     { href: '/faq', label: 'Questions fréquentes' },
   ],
