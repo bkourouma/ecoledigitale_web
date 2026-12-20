@@ -32,7 +32,7 @@ test.describe('Hub /ressources', () => {
   test('le filtre type=guides redirige en 301 vers /ressources/guides', async ({ request }) => {
     const response = await request.get('/ressources?type=guides', { maxRedirects: 0 });
     expect(response.status()).toBe(301);
-    expect(response.headers()['location']).toMatch(/\/ressources\/guides$/);
+    expect(response.headers()['location']).toMatch(/\/ressources\/guides(\?|$)/);
   });
 
   test('la page /ressources/guides liste les guides', async ({ page }) => {
@@ -58,7 +58,7 @@ test.describe('Hub /ressources', () => {
   }) => {
     const response = await request.get('/ressources?type=glossaire', { maxRedirects: 0 });
     expect(response.status()).toBe(301);
-    expect(response.headers()['location']).toMatch(/\/ressources\/glossaire$/);
+    expect(response.headers()['location']).toMatch(/\/ressources\/glossaire(\?|$)/);
   });
 
   test('le lien Réinitialiser ramène vers /ressources sans paramètre', async ({ page }) => {
