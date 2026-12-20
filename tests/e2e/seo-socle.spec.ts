@@ -92,6 +92,8 @@ test.describe('JSON-LD Organization', () => {
 
     expect(org!.address).toEqual({
       '@type': 'PostalAddress',
+      streetAddress: '23 BP 880 Abidjan 23',
+      postOfficeBoxNumber: '23 BP 880',
       addressLocality: 'Abidjan',
       addressCountry: 'CI',
     });

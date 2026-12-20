@@ -60,11 +60,10 @@ export function buildOrganization(input: OrganizationInput = {}) {
     logo: absoluteUrl(ORGANIZATION_LOGO_PATH),
     description:
       "Logiciel de gestion scolaire pour les établissements d'Afrique francophone, de la maternelle au supérieur, avec la Côte d'Ivoire pour marché de référence.",
-    // Siège limité à la ville et au pays : aucune adresse postale publiée.
+    // Adresse postale publique (boîte postale, sans code postal), même valeur que l'éditeur parent.
     address: {
       '@type': 'PostalAddress',
-      addressLocality: PUBLISHER.city,
-      addressCountry: PUBLISHER.countryCode,
+      ...PUBLISHER.postalAddress,
     },
     areaServed: { '@type': 'Country', name: PUBLISHER.country },
     // Même entité que sur allianceconsultants.net : même `@id`, raison sociale, année de création
@@ -80,8 +79,7 @@ export function buildOrganization(input: OrganizationInput = {}) {
       sameAs: [...PUBLISHER.sameAs],
       address: {
         '@type': 'PostalAddress',
-        addressLocality: PUBLISHER.city,
-        addressCountry: PUBLISHER.countryCode,
+        ...PUBLISHER.postalAddress,
       },
     },
     contactPoint: {

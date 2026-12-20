@@ -7,7 +7,7 @@ import { buildBreadcrumbList } from '@/lib/seo/jsonld';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Board } from '@/components/ui/Board';
 import { Reveal } from '@/components/ui/Reveal';
-import { PUBLISHER, PUBLISHER_IDENTITY } from '@/lib/site/contact';
+import { PUBLIC_ADDRESS_LINE, PUBLISHER, PUBLISHER_IDENTITY } from '@/lib/site/contact';
 
 export const metadata: Metadata = buildMetadata({
   title: 'À propos du logiciel de gestion scolaire',
@@ -94,6 +94,7 @@ const COMMITMENTS: { title: string; description: string }[] = [
 const BRIEF = [
   { term: 'Produit', def: 'Logiciel de gestion scolaire en ligne, en français' },
   { term: 'Édité par', def: `${PUBLISHER.name}, ${PUBLISHER.city}, ${PUBLISHER.country}` },
+  { term: 'Adresse', def: PUBLIC_ADDRESS_LINE },
   { term: 'Marché de référence', def: "Côte d'Ivoire, puis l'Afrique francophone" },
   { term: 'Cycles couverts', def: 'Maternelle, primaire, collège, lycée, supérieur, à distance' },
   { term: 'Offre', def: 'Un socle et 4 packs, sur devis' },

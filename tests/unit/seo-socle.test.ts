@@ -144,15 +144,18 @@ describe('Ressources (SEO)', () => {
 });
 
 describe('JSON-LD', () => {
-  it('Organization : logo existant, adresse limitée à la ville et au pays, contact cohérent', () => {
+  it('Organization : logo existant, adresse postale publiée, contact cohérent', () => {
     const org = buildOrganization();
     expect(org.logo).toMatch(/\/apple-icon$/);
     expect(org.logo).not.toMatch(/icon\.svg/);
     expect(org.address).toEqual({
       '@type': 'PostalAddress',
+      streetAddress: '23 BP 880 Abidjan 23',
+      postOfficeBoxNumber: '23 BP 880',
       addressLocality: 'Abidjan',
       addressCountry: 'CI',
     });
+    expect(org.address).not.toHaveProperty('postalCode');
     expect(org.contactPoint.areaServed).toBe('CI');
     expect(org.contactPoint.telephone).toBe(CONTACT_PHONE_E164);
     expect(org.contactPoint.email).toBe(CONTACT_EMAIL);
@@ -176,8 +179,8 @@ describe('JSON-LD', () => {
         'https://x.com/acc_225',
       ],
     });
-    // Aucune rue publiée, et aucun profil social propre à EcoleDigitale.
-    expect(org.parentOrganization.address).not.toHaveProperty('streetAddress');
+    // Même adresse postale que l'Organization d'EcoleDigitale, et aucun profil social propre à EcoleDigitale.
+    expect(org.parentOrganization.address).toEqual(org.address);
     expect(org).not.toHaveProperty('sameAs');
   });
 
