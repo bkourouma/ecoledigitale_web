@@ -29,31 +29,36 @@ test.describe('Hub /ressources', () => {
     await expect(page.getByRole('heading', { name: GUIDE_HEADING })).toBeVisible();
   });
 
-  test('le filtre type retourne un sous-ensemble cohérent', async ({ page }) => {
-    await page.goto('/ressources?type=guides');
+  test('le filtre type=guides redirige en 301 vers /ressources/guides', async ({ request }) => {
+    const response = await request.get('/ressources?type=guides', { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers()['location']).toMatch(/\/ressources\/guides$/);
+  });
+
+  test('la page /ressources/guides liste les guides', async ({ page }) => {
+    await page.goto('/ressources/guides');
     await expect(page.getByRole('heading', { name: GUIDE_HEADING })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/ressources\/guides$/,
+    );
   });
 
-  test('les filtres sont combinables via l’URL', async ({ page }) => {
-    await page.goto('/ressources?persona=superieur&type=guides');
-    await expect(page.getByRole('heading', { name: GUIDE_HEADING })).toBeVisible();
-  });
-
-  test('une combinaison de filtres sans résultat affiche un état vide explicite', async ({
-    page,
-  }) => {
-    // Aucun guide ne cible le public « a-distance » → aucun résultat.
-    await page.goto('/ressources?type=guides&persona=a-distance');
-    await expect(page.getByText(/Aucune ressource pour ces filtres/i)).toBeVisible();
-  });
-
-  test('le filtre type=glossaire affiche les définitions du glossaire', async ({ page }) => {
-    await page.goto('/ressources?type=glossaire');
+  test('la page /ressources/glossaire affiche les définitions du glossaire', async ({ page }) => {
+    await page.goto('/ressources/glossaire');
     await expect(page.getByRole('heading', { name: /LMS/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /CEPE/i }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: GUIDE_HEADING })).toHaveCount(0);
     // Le cadre français (Qualiopi, RNCP, alternance) a quitté le glossaire.
     await expect(page.getByRole('heading', { name: /Qualiopi|RNCP|Alternance/i })).toHaveCount(0);
+  });
+
+  test('le filtre type=glossaire redirige en 301 vers /ressources/glossaire', async ({
+    request,
+  }) => {
+    const response = await request.get('/ressources?type=glossaire', { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers()['location']).toMatch(/\/ressources\/glossaire$/);
   });
 
   test('le lien Réinitialiser ramène vers /ressources sans paramètre', async ({ page }) => {

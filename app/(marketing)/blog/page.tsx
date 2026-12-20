@@ -102,7 +102,7 @@ export default function BlogPage() {
               </p>
             </div>
             <Link
-              href="/ressources?type=guides"
+              href="/ressources/guides"
               className="text-brand-700 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
             >
               Consulter les guides

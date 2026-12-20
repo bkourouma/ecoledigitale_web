@@ -15,6 +15,7 @@ import { CaseStudyAside } from '@/components/ressources/CaseStudyAside';
 import { ResourceCTA } from '@/components/ressources/ResourceCTA';
 import { resourceMdxComponents } from '@/components/ressources/resourceMdxComponents';
 import { AuthorCard } from '@/components/auteurs/AuthorCard';
+import { TYPE_LIST_PATHS } from '@/lib/seo/resource-lists';
 
 interface PageProps {
   params: Promise<{ type: string; slug: string }>;
@@ -62,7 +63,12 @@ export default async function ResourcePage({ params }: PageProps) {
   const typeLabel = RESOURCE_TYPE_LABELS[frontmatter.type];
   const path = `/ressources/${frontmatter.type}/${frontmatter.slug}`;
   // Le blog a sa page dédiée ; les autres types ont leur liste filtrée.
-  const listPath = frontmatter.type === 'blog' ? '/blog' : `/ressources?type=${frontmatter.type}`;
+  const listPath =
+    frontmatter.type === 'blog'
+      ? '/blog'
+      : frontmatter.type in TYPE_LIST_PATHS
+        ? TYPE_LIST_PATHS[frontmatter.type as keyof typeof TYPE_LIST_PATHS]
+        : `/ressources?type=${frontmatter.type}`;
   const isGlossary = frontmatter.type === 'glossaire';
   // Extraction typée pour l'affichage spécifique aux études de cas.
   const caseStudyFm = frontmatter.type === 'etudes-de-cas' ? frontmatter : null;
@@ -112,10 +118,7 @@ export default async function ResourcePage({ params }: PageProps) {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link
-                href={listPath}
-                className="underline-offset-4 hover:underline"
-              >
+              <Link href={listPath} className="underline-offset-4 hover:underline">
                 {typeLabel.plural}
               </Link>
             </li>

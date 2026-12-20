@@ -88,7 +88,7 @@ const RESOURCE_LINKS: { href: string; label: string }[] = [
     label: "Guide : choisir un logiciel d'école en Côte d'Ivoire",
   },
   {
-    href: '/ressources?type=guides',
+    href: '/ressources/guides',
     label: 'Guides pratiques de gestion scolaire',
   },
   {
@@ -96,7 +96,7 @@ const RESOURCE_LINKS: { href: string; label: string }[] = [
     label: 'Pourquoi et comment digitaliser la gestion de son école',
   },
   {
-    href: '/ressources?type=glossaire',
+    href: '/ressources/glossaire',
     label: 'Glossaire : CEPE, BEPC, BAC, MGA, conseil de classe',
   },
   {

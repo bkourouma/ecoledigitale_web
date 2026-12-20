@@ -4,6 +4,7 @@ import { loadResources, getResourcesByAuthor } from '@/lib/content/resources';
 import { getAllAuthorSlugs } from '@/lib/content/authors';
 import { STATIC_PAGE_LASTMOD, readContentUpdatedAt } from '@/lib/seo/lastmod';
 import { FAQ_PAGE } from '@/lib/marketing/faq';
+import { TYPE_LIST_PATHS } from '@/lib/seo/resource-lists';
 import {
   COTE_D_IVOIRE_PAGE,
   FEATURE_PAGES,
@@ -96,11 +97,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    // Listes par type (guides, glossaire) : pages distinctes, canonique sur elles-mêmes.
+    // Listes par type (guides, glossaire) : pages dédiées à URL propre (plus de `?type=`).
     ...(['guides', 'glossaire'] as const)
       .filter((type) => indexableResources.some((b) => b.frontmatter.type === type))
       .map((type) => ({
-        url: `${base}/ressources?type=${type}`,
+        url: `${base}${TYPE_LIST_PATHS[type]}`,
         lastModified: toDate(
           indexableResources
             .filter((b) => b.frontmatter.type === type)
