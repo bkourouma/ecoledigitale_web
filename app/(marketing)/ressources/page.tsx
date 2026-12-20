@@ -11,6 +11,9 @@ import { ResourceCard } from '@/components/ressources/ResourceCard';
 import { ResourceFilters } from '@/components/ressources/ResourceFilters';
 import { EmptyState } from '@/components/ressources/EmptyState';
 
+/** H1 de la liste complète : identique au titre de la page, distinct de ceux des listes par type. */
+const HUB_H1 = 'Ressources : guides et glossaire scolaire';
+
 interface PageProps {
   searchParams: Promise<{ persona?: string; type?: string }>;
 }
@@ -26,7 +29,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     });
   }
   return buildMetadata({
-    title: 'Ressources : guides et glossaire scolaire',
+    title: HUB_H1,
     description:
       'Guides et glossaire pour choisir et utiliser un logiciel de gestion scolaire : CEPE, BEPC, BAC, MGA, conseil de classe, bulletins.',
     path: '/ressources',
@@ -43,6 +46,10 @@ export default async function ResourcesHubPage({ searchParams }: PageProps) {
 
   const publishedCount = getAllResources().length;
   const resources = filterResources({ persona, type });
+  const h1 =
+    type && type in TYPE_LIST_SEO
+      ? TYPE_LIST_SEO[type as keyof typeof TYPE_LIST_SEO].title
+      : HUB_H1;
   const guides = resources.filter((b) => b.frontmatter.type !== 'glossaire');
   const glossaire = resources.filter((b) => b.frontmatter.type === 'glossaire');
 
@@ -58,9 +65,7 @@ export default async function ResourcesHubPage({ searchParams }: PageProps) {
       {/* Hero */}
       <section className="relative">
         <div className="container-content py-16 md:py-20">
-          <h1 className="font-display text-display-md text-primary-800 mt-3 font-bold">
-            Guides et glossaire de la gestion scolaire
-          </h1>
+          <h1 className="font-display text-display-md text-primary-800 mt-3 font-bold">{h1}</h1>
           <p className="text-ink-muted mt-5 max-w-prose text-lg leading-relaxed">
             Des repères concrets pour choisir un logiciel de gestion scolaire et digitaliser la
             gestion de votre établissement en Côte d&apos;Ivoire — sans jargon et sans promesse
