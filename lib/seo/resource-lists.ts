@@ -15,3 +15,20 @@ export const TYPE_LIST_SEO = {
       'Les termes de la vie scolaire en Côte d’Ivoire expliqués simplement : CEPE, BEPC, BAC, BTS, MGA, conseil de classe et LMS.',
   },
 } as const;
+
+/** Chemins canoniques des listes par type (remplacent `/ressources?type=…`, redirigé en 301). */
+export const TYPE_LIST_PATHS = {
+  guides: '/ressources/guides',
+  glossaire: '/ressources/glossaire',
+} as const;
+
+/**
+ * Guides publiés sur le blog (type `blog`) mis en avant sur la page `/ressources/guides` :
+ * liens internes vers les pages à faible LinkRank relevées à l'audit technique.
+ */
+export const FEATURED_BLOG_GUIDE_SLUGS = [
+  'guide-logiciel-de-gestion-college-lycee',
+  'guide-logiciel-de-gestion-d-ecole-privee',
+  'guide-logiciel-de-gestion-scolaire-cote-d-ivoire',
+  'guide-portail-parents-d-eleves',
+] as const;

@@ -22,8 +22,8 @@ const FEATURE_PATHS = ['/fonctions', '/cote-d-ivoire'];
 /** Pages regroupées sous « Ressources » : le blog, les guides, le glossaire et le hub. */
 const RESOURCE_MENU = [
   { href: '/blog', label: 'Blog' },
-  { href: '/ressources?type=guides', label: 'Guides pratiques' },
-  { href: '/ressources?type=glossaire', label: 'Glossaire' },
+  { href: '/ressources/guides', label: 'Guides pratiques' },
+  { href: '/ressources/glossaire', label: 'Glossaire' },
   { href: '/ressources', label: 'Toutes les ressources' },
 ];
 
